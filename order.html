@@ -1,89 +1,193 @@
 <!DOCTYPE html>
+<!-- HTML5. -->
+
 <html lang="ru">
+<!-- Корневой элемент, язык — русский. -->
+
 <head>
+<!-- Метаданные, шрифты, стили. -->
+
     <meta charset="UTF-8">
+    <!-- Кодировка UTF-8. -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Адаптивность. -->
+
     <title>ШАУРМА PRO — Оформление</title>
+    <!-- Заголовок вкладки. -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Ускоряет соединение с Google Fonts. -->
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Ускоряет соединение с сервером шрифтов; crossorigin — для CORS. -->
+
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+    <!-- Шрифты: пиксельный + основной. display=swap — системный, пока грузится. -->
+
     <link rel="stylesheet" href="style.css">
+    <!-- Общие стили сайта. -->
+
     <link rel="stylesheet" href="order.css">
+    <!-- Стили этой страницы (сетка, карточки состава, форма). Подключается после общего. -->
 </head>
+
 <body>
 
     <header>
+    <!-- Шапка: название и навигация. -->
+
         <h1>ШАУРМА PRO</h1>
+        <!-- Главный заголовок. -->
+
         <nav>
+        <!-- Меню. -->
+
             <a href="landing.html">Главная</a>
+            <!-- Ссылка на главную. -->
+
             <a href="index.html">О нас</a>
+            <!-- Ссылка на «О нас». -->
+
             <a href="lunch.html">Собрать ланч</a>
+            <!-- Ссылка на сборку ланча. -->
+
             <a href="order.html" class="active">Оформить заказ</a>
+            <!-- Текущая страница — class="active" подсветит пункт. -->
+
             <a href="history.html">Мои заказы</a>
+            <!-- Ссылка на историю. -->
+
             <a href="#contacts">Контакты</a>
+            <!-- Якорь на подвал. -->
         </nav>
     </header>
 
     <main class="order-page">
+    <!-- Основное содержимое. Класс order-page — max-width 1100px, центрирование, отступы. -->
+
         <div class="order-container">
+        <!-- Двухколоночная сетка (состав | форма). -->
+
             <section class="order-composition">
+            <!-- Левая колонка: состав заказа. -->
+
                 <h2>Состав заказа</h2>
+                <!-- Заголовок колонки. -->
+
                 <div id="order-items-list" class="items-list"></div>
+                <!-- Пустой контейнер: order.js вставит сюда карточки выбранных блюд. -->
+
                 <p id="empty-order-msg" class="hidden">
+                <!-- Сообщение «ничего не выбрано». Изначально скрыто классом hidden;
+                     order.js покажет, если список пуст. -->
+
                     Ничего не выбрано. Чтобы добавить блюда, перейдите на <a href="lunch.html">Собрать ланч</a>.
+                    <!-- Текст + ссылка на страницу сборки. -->
                 </p>
             </section>
 
             <section class="order-form-container">
+            <!-- Правая колонка: форма оформления. -->
+
                 <h2>Оформление заказа</h2>
+                <!-- Заголовок колонки. -->
+
                 <form id="checkout-form" class="hidden">
+                <!-- Форма. Изначально скрыта (hidden); order.js покажет, когда есть товары.
+                     id="checkout-form" — по нему JS вешает обработчик submit. -->
+
                     <div class="form-summary" id="form-summary"></div>
-                    
+                    <!-- Блок итога: order.js заполнит списком позиций и суммой. -->
+
                     <div class="form-group">
                         <label for="comment">Комментарий</label>
+                        <!-- Метка связана с полем через for/id. -->
+
                         <textarea id="comment" name="comment" rows="3"></textarea>
+                        <!-- Многострочное поле комментария (необязательное). -->
                     </div>
+
                     <div class="form-group">
                         <label for="name">Имя *</label>
+                        <!-- * — обязательное поле. -->
+
                         <input type="text" id="name" name="full_name" required placeholder="Иван">
+                        <!-- Поле имени. required — обязательное; name="full_name" — ключ для API. -->
                     </div>
+
                     <div class="form-group">
                         <label for="email">Email *</label>
+
                         <input type="email" id="email" name="email" required placeholder="ivan@example.com">
+                        <!-- Email с браузерной валидацией. -->
                     </div>
+
                     <div class="form-group checkbox-group">
+                    <!-- Группа с чекбоксом (стилизуется отдельно). -->
+
                         <input type="checkbox" id="subscribe" name="subscribe" value="1" checked>
+                        <!-- Чекбокс подписки. checked — включён по умолчанию. -->
+
                         <label for="subscribe">Подписаться на рассылку</label>
+                        <!-- Подпись чекбокса. -->
                     </div>
+
                     <div class="form-group">
                         <label for="phone">Телефон *</label>
+
                         <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+                        <!-- Телефон. type="tel" — на телефоне открывает цифровую клавиатуру. -->
                     </div>
+
                     <div class="form-group">
                         <label for="address">Адрес *</label>
+
                         <input type="text" id="address" name="delivery_address" required placeholder="ул. Ленина, д. 1">
+                        <!-- Адрес доставки. -->
                     </div>
+
                     <fieldset class="form-group delivery-time">
+                    <!-- Группа радио-кнопок времени доставки. fieldset — семантичная группировка. -->
+
                         <legend>Время доставки *</legend>
+                        <!-- Заголовок группы. -->
+
                         <label><input type="radio" name="delivery_type" value="now" required> Ближайшее время</label>
+                        <!-- Радио «Ближайшее время». required на первом — достаточно для группы. -->
+
                         <label><input type="radio" name="delivery_type" value="by_time"> Ко времени</label>
+                        <!-- Радио «Ко времени». -->
                     </fieldset>
+
                     <div class="form-group">
                         <label for="exact_time">Укажите время</label>
+
                         <input type="time" id="exact_time" name="delivery_time" min="07:00" max="23:00" step="300">
+                        <!-- Поле времени. min/max — допустимый диапазон (7:00–23:00);
+                             step="300" — шаг 5 минут (300 секунд). -->
                     </div>
                     
                     <button type="submit" class="btn-submit">Отправить заказ</button>
+                    <!-- Кнопка отправки формы. -->
                 </form>
             </section>
         </div>
     </main>
 
     <footer id="contacts">
+    <!-- Подвал. id="contacts" — якорь для «Контакты». -->
+
         <p>Позвонить нам <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+        <!-- Телефон-ссылка. -->
     </footer>
 
     <script src="dishes.js"></script>
+    <!-- Скрипт 1: данные/отрисовка блюд (общий с lunch.html). -->
+
     <script src="order.js"></script>
+    <!-- Скрипт 2: логика этой страницы — читает выбранные блюда, строит состав,
+         считает сумму, отправляет заказ на сервер.
+         Подключён после dishes.js. -->
 </body>
 </html>
