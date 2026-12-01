@@ -1,128 +1,270 @@
 <!DOCTYPE html>
+<!-- HTML5. -->
+
 <html lang="ru">
+<!-- Корневой элемент, язык — русский. -->
+
 <head>
+<!-- Метаданные, шрифты, стили. -->
+
     <meta charset="UTF-8">
+    <!-- Кодировка UTF-8. -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Адаптивность. -->
+
     <title>ШАУРМА PRO — Собрать ланч</title>
-    
+    <!-- Заголовок вкладки. -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Ускоряет соединение с Google Fonts. -->
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Ускоряет соединение с сервером шрифтов; crossorigin — для CORS. -->
+
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Dela+Gothic+One&display=swap" rel="stylesheet">
-    
+    <!-- Шрифты: пиксельный + основной. display=swap — системный, пока грузится. -->
+
     <link rel="stylesheet" href="style.css">
+    <!-- Общие стили сайта. -->
+
     <link rel="stylesheet" href="lunch.css">
+    <!-- Стили этой страницы (карточки, фильтры, комбо, sticky-панель). Подключается после общего. -->
 </head>
+
 <body>
 
     <header>
+    <!-- Шапка: название и навигация. -->
+
         <h1>ШАУРМА PRO</h1>
+        <!-- Главный заголовок. -->
+
         <nav>
+        <!-- Меню. -->
+
             <a href="landing.html">Главная</a>
+            <!-- Ссылка на главную. -->
+
             <a href="index.html">О нас</a>
+            <!-- Ссылка на «О нас». -->
+
             <a href="lunch.html" class="active">Собрать ланч</a>
+            <!-- Текущая страница — class="active" подсветит пункт. -->
+
             <a href="order.html">Оформить заказ</a>
+            <!-- Ссылка на оформление. -->
+
             <a href="history.html">Мои заказы</a>
+            <!-- Ссылка на историю. -->
+
             <a href="#contacts">Контакты</a>
+            <!-- Якорь на подвал. -->
         </nav>
     </header>
 
     <main>
+    <!-- Основное содержимое. -->
+
         <section class="lunch-variants-section">
+        <!-- Блок готовых комбо (визуальные подсказки). -->
+
             <h2>Доступные для заказа комбо</h2>
+            <!-- Заголовок блока. -->
+
             <div class="variants-container">
+            <!-- Сетка 2 колонки (см. lunch.css). -->
+
                 <div class="variant">
+                <!-- Комбо 1: главное + салат + напиток. -->
+
                     <div class="variant-dish"><img src="icon-main.png" alt="Главное"><p>Главное блюдо</p></div>
+                    <!-- Иконка + подпись «Главное блюдо». -->
+
+                    <div class="variant-dish"><img src="icon-salad.png" alt="Салат"><p>Салат</p></div>
+                    <!-- Иконка + подпись «Салат». -->
+
+                    <div class="variant-dish"><img src="icon-drink.png" alt="Напиток"><p>Напиток</p></div>
+                    <!-- Иконка + подпись «Напиток». -->
+                </div>
+
+                <div class="variant">
+                <!-- Комбо 2: главное + напиток. -->
+
+                    <div class="variant-dish"><img src="icon-main.png" alt="Главное"><p>Главное блюдо</p></div>
+                    <div class="variant-dish"><img src="icon-drink.png" alt="Напиток"><p>Напиток</p></div>
+                </div>
+
+                <div class="variant">
+                <!-- Комбо 3: главное + салат. -->
+
+                    <div class="variant-dish"><img src="icon-main.png" alt="Главное"><p>Главное блюдо</p></div>
+                    <div class="variant-dish"><img src="icon-salad.png" alt="Салат"><p>Салат</p></div>
+                </div>
+
+                <div class="variant">
+                <!-- Комбо 4: салат + напиток. -->
+
                     <div class="variant-dish"><img src="icon-salad.png" alt="Салат"><p>Салат</p></div>
                     <div class="variant-dish"><img src="icon-drink.png" alt="Напиток"><p>Напиток</p></div>
                 </div>
+
                 <div class="variant">
+                <!-- Комбо 5: главное + напиток (дубль комбо 2 — возможно, задумано или опечатка). -->
+
                     <div class="variant-dish"><img src="icon-main.png" alt="Главное"><p>Главное блюдо</p></div>
                     <div class="variant-dish"><img src="icon-drink.png" alt="Напиток"><p>Напиток</p></div>
                 </div>
-                <div class="variant">
-                    <div class="variant-dish"><img src="icon-main.png" alt="Главное"><p>Главное блюдо</p></div>
-                    <div class="variant-dish"><img src="icon-salad.png" alt="Салат"><p>Салат</p></div>
-                </div>
-                <div class="variant">
-                    <div class="variant-dish"><img src="icon-salad.png" alt="Салат"><p>Салат</p></div>
-                    <div class="variant-dish"><img src="icon-drink.png" alt="Напиток"><p>Напиток</p></div>
-                </div>
-                <div class="variant">
-                    <div class="variant-dish"><img src="icon-main.png" alt="Главное"><p>Главное блюдо</p></div>
-                    <div class="variant-dish"><img src="icon-drink.png" alt="Напиток"><p>Напиток</p></div>
-                </div>
+
                 <div class="variant variant-dessert">
+                <!-- Комбо 6: десерт. Особый класс variant-dessert — отдельная стилизация. -->
+
                     <div class="variant-dish">
                         <img src="icon-dessert.png" alt="Десерт">
+                        <!-- Иконка десерта. -->
+
                         <p>Десерт</p>
+                        <!-- Подпись. -->
+
                         <span class="dessert-note">(Можно добавить к любому заказу)</span>
+                        <!-- Мелкая серая подпись (см. .dessert-note в lunch.css). -->
                     </div>
                 </div>
             </div>
         </section>
 
         <section class="menu-section" id="section-main">
+        <!-- Секция «Шаурма и роллы». -->
+
             <h2>Шаурма и роллы</h2>
+            <!-- Заголовок секции. -->
+
             <div class="filters">
+            <!-- Контейнер кнопок-фильтров. -->
+
                 <button class="filter-btn" data-category="main" data-kind="fish">Рыбное</button>
+                <!-- Фильтр: категория main, тип fish. data-* читает JS. -->
+
                 <button class="filter-btn" data-category="main" data-kind="meat">Мясное</button>
+                <!-- Фильтр: main / meat. -->
+
                 <button class="filter-btn" data-category="main" data-kind="veg">Вегетарианское</button>
+                <!-- Фильтр: main / veg. -->
             </div>
+
             <div class="dishes-grid" id="category-main"></div>
+            <!-- Пустой контейнер: JS вставит сюда карточки блюд категории main.
+                 id="category-main" — по нему JS находит контейнер. -->
         </section>
 
         <section class="menu-section" id="section-salads">
+        <!-- Секция «Салаты и стартеры». -->
+
             <h2>Салаты и стартеры</h2>
+
             <div class="filters">
                 <button class="filter-btn" data-category="salads" data-kind="fish">Рыбный</button>
+                <!-- Фильтр: salads / fish. -->
+
                 <button class="filter-btn" data-category="salads" data-kind="meat">Мясной</button>
+                <!-- Фильтр: salads / meat. -->
+
                 <button class="filter-btn" data-category="salads" data-kind="veg">Вегетарианский</button>
+                <!-- Фильтр: salads / veg. -->
             </div>
+
             <div class="dishes-grid" id="category-salads"></div>
+            <!-- Контейнер для карточек салатов (заполняет JS). -->
         </section>
 
         <section class="menu-section" id="section-snacks">
+        <!-- Секция «Снеки». -->
+
             <h2>Снеки</h2>
+
             <div class="filters">
                 <button class="filter-btn" data-category="snacks" data-kind="meat">Мясные</button>
+                <!-- Фильтр: snacks / meat. -->
+
                 <button class="filter-btn" data-category="snacks" data-kind="veg">Вегетарианские</button>
+                <!-- Фильтр: snacks / veg. -->
+
                 <button class="filter-btn" data-category="snacks" data-kind="cheese">Сырные</button>
+                <!-- Фильтр: snacks / cheese. -->
             </div>
+
             <div class="dishes-grid" id="category-snacks"></div>
+            <!-- Контейнер для снеков (заполняет JS). -->
         </section>
 
         <section class="menu-section" id="section-drinks">
+        <!-- Секция «Напитки». -->
+
             <h2>Напитки</h2>
+
             <div class="filters">
                 <button class="filter-btn" data-category="drinks" data-kind="cold">Холодные</button>
+                <!-- Фильтр: drinks / cold. -->
+
                 <button class="filter-btn" data-category="drinks" data-kind="hot">Горячие</button>
+                <!-- Фильтр: drinks / hot. -->
             </div>
+
             <div class="dishes-grid" id="category-drinks"></div>
+            <!-- Контейнер для напитков (заполняет JS). -->
         </section>
 
         <section class="menu-section" id="section-desserts">
+        <!-- Секция «Десерты». -->
+
             <h2>Десерты</h2>
+
             <div class="filters">
                 <button class="filter-btn" data-category="desserts" data-kind="pastry">Выпечка</button>
+                <!-- Фильтр: desserts / pastry. -->
+
                 <button class="filter-btn" data-category="desserts" data-kind="icecream">Мороженое</button>
+                <!-- Фильтр: desserts / icecream. -->
+
                 <button class="filter-btn" data-category="desserts" data-kind="cake">Торты</button>
+                <!-- Фильтр: desserts / cake. -->
             </div>
+
             <div class="dishes-grid" id="category-desserts"></div>
+            <!-- Контейнер для десертов (заполняет JS). -->
         </section>
     </main>
 
     <div id="checkout-panel" class="checkout-panel hidden">
+    <!-- Sticky-панель снизу.
+         id="checkout-panel" — управление из JS.
+         class="checkout-panel" — фиксация внизу (lunch.css).
+         class="hidden" — изначально скрыта (transform: translateY(100%)); JS уберёт, когда что-то выбрано. -->
+
         <div class="panel-content">
+        <!-- Внутренний контейнер: сумма слева, кнопка справа. -->
+
             <p>Сумма заказа: <span id="total-price">0</span>₽</p>
+            <!-- Текст с суммой. id="total-price" — JS обновляет число. -->
+
             <a href="order.html" id="checkout-link" class="btn-checkout">Перейти к оформлению</a>
+            <!-- Кнопка-ссылка на страницу оформления.
+                 id="checkout-link" — JS может менять href/поведение. -->
         </div>
     </div>
 
     <footer id="contacts">
+    <!-- Подвал. id="contacts" — якорь для «Контакты». -->
+
         <p>Позвонить нам <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+        <!-- Телефон-ссылка: на телефоне открывает звонок. -->
     </footer>
 
     <script src="dishes.js"></script>
+    <!-- Скрипт 1: отрисовка меню (читает api.json, строит карточки, обрабатывает фильтры). -->
+
     <script src="script.js"></script>
+    <!-- Скрипт 2: логика выбора блюд, подсчёт суммы, показ/скрытие панели.
+         Подключён после dishes.js — чтобы работать с уже отрисованными карточками. -->
 </body>
 </html>
