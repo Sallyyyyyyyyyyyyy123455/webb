@@ -1,135 +1,135 @@
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    box-sizing: border-box;   /* Ширина/высота включают padding и border — предсказуемая вёрстка */
+    margin: 0;                /* Сбрасываем внешние отступы у всех элементов */
+    padding: 0;               /* Сбрасываем внутренние отступы */
 }
 
 html {
-    scroll-behavior: smooth; 
+    scroll-behavior: smooth;  /* Плавная прокрутка при клике на якорные ссылки (#contacts) */
 }
 
 body {
-    font-family: 'Dela Gothic One', sans-serif; 
-    color: #ffffff;
-    background-color: #121212;
-    line-height: 1.5; 
-    font-size: 14px; 
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    font-family: 'Dela Gothic One', sans-serif; /* Основной шрифт текста */
+    color: #ffffff;                             /* Белый текст по умолчанию */
+    background-color: #121212;                  /* Тёмный фон сайта */
+    line-height: 1.5;                           /* Межстрочный интервал для читаемости */
+    font-size: 14px;                            /* Базовый размер шрифта */
+    display: flex;                              /* Флекс-контейнер */
+    flex-direction: column;                     /* Колонка: шапка → main → подвал */
+    min-height: 100vh;                          /* Минимум на всю высоту экрана */
 }
 
 header, main, footer {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 20px;
-    width: 100%;
+    max-width: 900px;       /* Ограничение ширины контента */
+    margin: 0 auto;         /* Центрирование по горизонтали */
+    padding: 0 20px;        /* Боковые отступы, чтобы текст не прилипал к краям */
+    width: 100%;            /* На всю ширину до max-width */
 }
 
 main {
-    flex: 1;
-    padding-bottom: 40px;
+    flex: 1;                /* Растягивается, прижимая подвал к низу (sticky footer) */
+    padding-bottom: 40px;   /* Отступ снизу, чтобы контент не прилипал к подвалу */
 }
 
 header {
-    padding-top: 40px;
-    padding-bottom: 30px;
+    padding-top: 40px;      /* Отступ сверху шапки */
+    padding-bottom: 30px;   /* Отступ снизу шапки */
 }
 
 header h1 {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 24px;
-    margin-bottom: 30px;
-    text-transform: uppercase;
-    color: #fca311;
-    text-shadow: 0 0 10px rgba(252, 163, 17, 0.5);
+    font-family: 'Press Start 2P', cursive; /* Пиксельный шрифт для логотипа */
+    font-size: 24px;                         /* Крупный размер */
+    margin-bottom: 30px;                     /* Отступ до навигации */
+    text-transform: uppercase;               /* Все буквы заглавные */
+    color: #fca311;                          /* Оранжевый цвет */
+    text-shadow: 0 0 10px rgba(252, 163, 17, 0.5); /* Мягкое неоновое свечение */
 }
 
 nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
+    display: flex;          /* Пункты меню в строку */
+    flex-wrap: wrap;        /* На узких экранах переносятся на новую строку */
+    gap: 15px;              /* Расстояние между пунктами */
 }
 
 nav a {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 12px;
-    color: #ffffff;
-    text-decoration: none;
-    transition: color 0.3s ease;
+    font-family: 'Press Start 2P', cursive; /* Пиксельный шрифт */
+    font-size: 12px;                         /* Мелкий размер */
+    color: #ffffff;                          /* Белый текст */
+    text-decoration: none;                   /* Убираем подчёркивание ссылок */
+    transition: color 0.3s ease;             /* Плавная смена цвета */
 }
 
 nav a:hover {
-    color: #e63946;
+    color: #e63946;         /* Красноватый цвет при наведении */
 }
 
 nav a.active {
-    color: tomato;
-    text-shadow: 1px 1px 0 #000;
+    color: tomato;          /* Активный пункт — tomato */
+    text-shadow: 1px 1px 0 #000; /* Лёгкая тень для читаемости */
 }
 
 .image-container {
-    width: 100%;
-    margin-bottom: 20px;
-    border: 4px solid #333333;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 0 20px rgba(252, 163, 17, 0.2);
-    background-color: #222;
+    width: 100%;            /* На всю ширину контейнера */
+    margin-bottom: 20px;    /* Отступ снизу */
+    border: 4px solid #333333; /* Тёмно-серая рамка */
+    border-radius: 8px;     /* Скругление */
+    overflow: hidden;       /* Обрезает картинку по скруглению */
+    box-shadow: 0 0 20px rgba(252, 163, 17, 0.2); /* Мягкое оранжевое свечение */
+    background-color: #222; /* Фон на случай прозрачности картинки */
 }
 
 .main-image {
-    width: 100%;
-    height: auto;
-    display: block;
+    width: 100%;            /* Картинка на всю ширину контейнера */
+    height: auto;           /* Пропорциональная высота */
+    display: block;         /* Убирает лишний отступ под inline-картинкой */
 }
 
 section h2 {
     font-family: 'Press Start 2P', cursive;
     font-size: 16px;
-    margin-top: 40px;
-    margin-bottom: 20px;
-    color: #fca311;
+    margin-top: 40px;       /* Отступ сверху между секциями */
+    margin-bottom: 20px;    /* Отступ до текста секции */
+    color: #fca311;         /* Оранжевый заголовок */
 }
 
 section p {
     font-size: 14px;
-    margin-bottom: 15px;
+    margin-bottom: 15px;    /* Отступ между абзацами */
     color: #ffffff;
 }
 
 section ul {
-    padding-left: 20px;
+    padding-left: 20px;     /* Отступ слева для маркеров списка */
 }
 
 section ul li {
     font-family: 'Dela Gothic One', sans-serif;
     font-size: 14px;
-    margin-bottom: 10px;
-    list-style-type: square;
+    margin-bottom: 10px;    /* Отступ между пунктами */
+    list-style-type: square; /* Квадратные маркеры */
     color: #ffffff;
 }
 
 section ul li::marker {
-    color: #fca311;
+    color: #fca311;         /* Оранжевые маркеры списка */
 }
 
 table {
-    width: 100%;
-    border-collapse: collapse;
+    width: 100%;            /* Таблица на всю ширину */
+    border-collapse: collapse; /* Убирает двойные границы между ячейками */
     margin-top: 20px;
     margin-bottom: 40px;
-    background-color: #1e1e1e;
+    background-color: #1e1e1e; /* Тёмный фон таблицы */
 }
 
 table th {
     font-family: 'Press Start 2P', cursive; 
-    background-color: #2a2a2a;
-    color: #fca311;
-    border: 2px solid #444444;
-    padding: 15px 10px;
-    text-align: center;
-    font-size: 10px; 
+    background-color: #2a2a2a; /* Чуть светлее фон шапки таблицы */
+    color: #fca311;            /* Оранжевый текст заголовков */
+    border: 2px solid #444444; /* Серые границы */
+    padding: 15px 10px;        /* Внутренние отступы */
+    text-align: center;        /* По центру */
+    font-size: 10px;           /* Мелкий шрифт (пиксельный крупный визуально) */
     line-height: 1.5; 
 }
 
@@ -144,16 +144,16 @@ table td {
 }
 
 table th:first-child, table td:first-child {
-    width: 50px;
+    width: 50px;            /* Первая колонка (номер места) — узкая, фиксированной ширины */
 }
 
 footer {
-    background-color: #000000;
+    background-color: #000000; /* Чёрный подвал */
     color: #ffffff;
-    padding: 40px 20px;
+    padding: 40px 20px;        /* Внутренние отступы */
     display: flex;
-    justify-content: center;
-    border-top: 2px solid #333333;
+    justify-content: center;   /* Содержимое по центру */
+    border-top: 2px solid #333333; /* Линия сверху */
     width: 100%;
 }
 
@@ -161,48 +161,50 @@ footer p {
     font-family: 'Press Start 2P', cursive;
     font-size: 10px;
     width: 100%;
-    max-width: 860px;
+    max-width: 860px;          /* Ограничение ширины текста подвала */
 }
 
 footer a {
     font-family: 'Press Start 2P', cursive;
     font-size: 10px;
-    color: #fca311;
+    color: #fca311;            /* Оранжевая ссылка */
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 footer a:hover {
-    color: #e63946;
+    color: #e63946;            /* Краснеет при наведении */
 }
 
 @media (max-width: 800px) {
+    /* Планшеты и уже */
     .main-image {
-        width: 500px;
-        max-width: 100%;
-        margin: 0 auto;
+        width: 500px;          /* Ограничиваем ширину картинки */
+        max-width: 100%;       /* Но не больше контейнера */
+        margin: 0 auto;        /* Центрируем */
     }
     nav {
-        justify-content: space-between;
+        justify-content: space-between; /* Пункты меню распределяются по ширине */
     }
 }
 
 @media (max-width: 600px) {
+    /* Телефоны */
     header h1 {
-        text-align: center;
+        text-align: center;    /* Заголовок по центру */
     }
     nav {
-        flex-direction: column;
-        align-items: center;
+        flex-direction: column; /* Меню в столбик */
+        align-items: center;    /* По центру */
     }
     nav a {
-        font-size: 14px;
+        font-size: 14px;       /* Крупнее для удобства нажатия */
     }
     .main-image {
-        width: 100%;
+        width: 100%;           /* Картинка на всю ширину */
     }
     table th {
-        font-size: 8px;
+        font-size: 8px;        /* Уменьшаем шрифт таблицы */
     }
     table td {
         font-size: 12px;
@@ -210,9 +212,10 @@ footer a:hover {
 }
 
 @media (max-width: 400px) {
+    /* Очень узкие экраны */
     table th {
-        font-size: 6px;
-        padding: 8px 4px;
+        font-size: 6px;        /* Ещё меньше шрифт */
+        padding: 8px 4px;      /* Меньше отступы */
     }
     table td {
         font-size: 10px;
