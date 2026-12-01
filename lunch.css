@@ -1,138 +1,142 @@
 /* ===== СТИЛИ ДЛЯ КАРТОЧЕК МЕНЮ ===== */
 .menu-section {
-    margin-bottom: 50px;
+    margin-bottom: 50px;         /* Отступ между секциями меню */
 }
 
 .menu-section h2 {
-    font-family: 'Press Start 2P', cursive;
-    text-align: center;
-    margin-bottom: 35px;
-    color: #fca311;
+    font-family: 'Press Start 2P', cursive; /* Пиксельный заголовок */
+    text-align: center;                      /* По центру */
+    margin-bottom: 35px;                     /* Отступ до сетки */
+    color: #fca311;                          /* Оранжевый */
     text-shadow: 0 0 5px #fca311, 0 0 15px rgba(252, 163, 17, 0.6);
+    /* Двойное неоновое свечение */
     font-size: 18px;
 }
 
 /* Фильтры */
 .filters {
     display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 30px;
-    flex-wrap: wrap;
+    justify-content: center;     /* Кнопки по центру */
+    gap: 15px;                   /* Расстояние между кнопками */
+    margin-bottom: 30px;         /* Отступ до карточек */
+    flex-wrap: wrap;             /* На узких экранах переносятся на новую строку */
 }
 
 .filter-btn {
     font-family: 'Press Start 2P', cursive;
     font-size: 10px;
-    background-color: transparent;
-    color: #fca311;
-    border: 2px solid #fca311;
+    background-color: transparent; /* Прозрачный фон — только рамка */
+    color: #fca311;                /* Оранжевый текст */
+    border: 2px solid #fca311;     /* Оранжевая рамка */
     padding: 10px 15px;
     border-radius: 8px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.3s ease;     /* Плавные изменения */
 }
 
 .filter-btn:hover {
-    background-color: rgba(252, 163, 17, 0.2);
-    box-shadow: 0 0 10px rgba(252, 163, 17, 0.5);
+    background-color: rgba(252, 163, 17, 0.2); /* Полупрозрачная оранжевая заливка */
+    box-shadow: 0 0 10px rgba(252, 163, 17, 0.5); /* Свечение */
 }
 
 .filter-btn.active {
-    background-color: tomato;
-    color: #ffffff;
-    border-color: tomato;
-    box-shadow: 0 0 15px rgba(255, 99, 71, 0.8);
+    background-color: tomato;     /* Активный фильтр — красный */
+    color: #ffffff;               /* Белый текст */
+    border-color: tomato;         /* Красная рамка */
+    box-shadow: 0 0 15px rgba(255, 99, 71, 0.8); /* Сильное красное свечение */
 }
 
 /* Сетка для карточек */
 .dishes-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr); /* 3 равные колонки */
+    gap: 20px;                             /* Расстояние между карточками */
 }
 
 .dish-card {
     display: flex;
-    flex-direction: column;
+    flex-direction: column;      /* Элементы внутри карточки в столбик */
     padding: 30px;
-    border-radius: 35px;
-    cursor: pointer;
+    border-radius: 35px;         /* Сильное скругление */
+    cursor: pointer;             /* Курсор-рука: карточка кликабельна */
     filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
-    background-color: #fca311; 
-    color: #000000;
-    border: 2px solid transparent;
+    /* Мягкая тень (через filter, а не box-shadow) */
+    background-color: #fca311;   /* Оранжевый фон карточки */
+    color: #000000;              /* Чёрный текст */
+    border: 2px solid transparent; /* Прозрачная рамка (место под hover) */
     transition: border-color 0.3s ease, background-color 0.3s ease;
-    overflow: hidden; 
+    overflow: hidden;            /* Обрезает всё, что вылезает за скругление */
 }
 
 .dish-card:hover, 
 .dish-card.selected {
-    border-color: tomato;
-    box-shadow: 0 0 20px rgba(255, 99, 71, 0.5);
+    border-color: tomato;        /* Красная рамка при наведении и выборе */
+    box-shadow: 0 0 20px rgba(255, 99, 71, 0.5); /* Красное свечение */
 }
 
 /* Картинки в карточках */
 .dish-card img {
-    width: 100%;
+    width: 100%;                 /* На всю ширину карточки */
     height: auto;
-    aspect-ratio: 4 / 3; 
+    aspect-ratio: 4 / 3;         /* Соотношение сторон 4:3 (ровные картинки) */
     border-radius: 20px;
     margin-bottom: 15px;
-    object-fit: cover; 
-    border: 2px solid #000;
+    object-fit: cover;           /* Заполняет область, обрезая лишнее (без искажений) */
+    border: 2px solid #000;      /* Чёрная рамка вокруг фото */
 }
 
 .dish-card .price {
     font-family: 'Press Start 2P', cursive;
     font-size: 16px;
     margin-bottom: 5px;
-    color: tomato; 
+    color: tomato;               /* Красная цена */
     text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    /* Чёрная «обводка» вокруг текста (4 тени по углам) — читаемость на оранжевом */
 }
 
 .dish-card .name {
     font-family: 'Dela Gothic One', sans-serif;
     font-size: 18px; 
     margin-bottom: 10px;
-    flex-grow: 1; 
-    color: #ffffff; 
+    flex-grow: 1;                /* Занимает свободное место — прижимает вес/кнопку вниз */
+    color: #ffffff;              /* Белое название */
     text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    /* Та же чёрная обводка */
 }
 
 .dish-card .weight {
     font-family: 'Press Start 2P', cursive;
     font-size: 12px;
-    color: tomato; 
+    color: tomato;               /* Красный вес */
     text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
-    align-self: flex-end; 
+    align-self: flex-end;        /* Прижимается к правому краю карточки */
     margin-bottom: 15px;  
 }
 
 .dish-card button {
     font-family: 'Press Start 2P', cursive;
-    background-color: #1e1e1e;
-    color: #ffffff;
+    background-color: #1e1e1e;   /* Тёмная кнопка */
+    color: #ffffff;              /* Белый текст */
     padding: 12px 30px;
     border-radius: 10px;
     cursor: pointer;
-    border: 2px solid #000;
+    border: 2px solid #000;      /* Чёрная рамка */
     font-size: 12px;
-    width: 100%;
+    width: 100%;                 /* Кнопка на всю ширину карточки */
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .dish-card:hover button, 
 .dish-card.selected button {
-    background-color: tomato;
+    background-color: tomato;    /* Кнопка краснеет, когда карточка в фокусе/выбрана */
     color: #ffffff;
 }
 
 /* ===== БЛОК КОМБО ===== */
 .lunch-variants-section {
-    max-width: 900px;
-    margin: 0 auto 50px;
-    padding: 0 20px;
+    max-width: 900px;            /* Ограничение ширины блока */
+    margin: 0 auto 50px;         /* Центрирование + отступ снизу */
+    padding: 0 20px;             /* Боковые отступы на узких экранах */
 }
 
 .lunch-variants-section h2 {
@@ -146,44 +150,44 @@
 
 .variants-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки комбо */
     gap: 20px;
     margin-bottom: 20px;
-    align-items: stretch;
+    align-items: stretch;        /* Карточки в ряду одной высоты */
 }
 
 .variant {
     display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    background-color: #1e1e1e;
-    border: 2px solid #444;
+    flex-direction: row;         /* Блюда внутри комбо в ряд */
+    justify-content: center;     /* По центру горизонтали */
+    align-items: center;         /* По центру вертикали */
+    gap: 20px;                   /* Расстояние между блюдами */
+    background-color: #1e1e1e;   /* Тёмный фон комбо */
+    border: 2px solid #444;      /* Тёмная рамка */
     border-radius: 15px;
     padding: 20px;
-    height: 220px;
+    height: 220px;               /* Фиксированная высота — ровная сетка */
 }
 
 .variant-dish {
     display: flex;
-    flex-direction: column;
+    flex-direction: column;      /* Картинка над названием */
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    cursor: pointer;             /* Кликабельно — можно выбрать блюдо в комбо */
 }
 
 .variant-dish img {
     width: 140px;
     height: 140px;
-    object-fit: contain;
+    object-fit: contain;         /* Картинка целиком, без обрезки */
     margin-bottom: 10px;
     border: none;
     transition: transform 0.3s ease;
 }
 
 .variant-dish img:hover {
-    transform: translateY(-10px) scale(1.1);
+    transform: translateY(-10px) scale(1.1); /* Поднимается и увеличивается при наведении */
 }
 
 .variant-dish p {
@@ -206,41 +210,41 @@
 
 .dessert-note {
     font-family: 'Dela Gothic One', sans-serif;
-    color: #888;
+    color: #888;                 /* Серый — второстепенная подпись */
     font-size: 10px;
     text-align: center;
     display: block;
     margin-top: 5px;
-    font-style: italic;
+    font-style: italic;          /* Курсив */
     line-height: 1.2;
-    max-width: 160px;
+    max-width: 160px;            /* Ограничение ширины подписи */
 }
 
 /* ===== ПАНЕЛЬ СНИЗУ (STICKY) ===== */
 .checkout-panel {
-    position: fixed; /* Фиксируем внизу экрана */
-    bottom: 0;
+    position: fixed;             /* Фиксируется относительно окна */
+    bottom: 0;                   /* Прижата к низу */
     left: 0;
-    width: 100%;
+    width: 100%;                 /* На всю ширину */
     background-color: #1e1e1e;
-    border-top: 3px solid #fca311;
+    border-top: 3px solid #fca311; /* Оранжевая линия сверху */
     padding: 15px 20px;
-    z-index: 1000;
+    z-index: 1000;               /* Поверх контента */
     display: flex;
-    justify-content: center;
-    box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
-    transition: transform 0.3s ease;
+    justify-content: center;     /* Содержимое по центру */
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.5); /* Тень вверх */
+    transition: transform 0.3s ease; /* Плавное появление/скрытие */
 }
 
 .checkout-panel.hidden {
-    transform: translateY(100%); /* Прячем вниз, если пусто */
+    transform: translateY(100%); /* Сдвигаем панель вниз за экран — скрыта */
 }
 
 .panel-content {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* Сумма слева, кнопка справа */
     align-items: center;
-    max-width: 900px;
+    max-width: 900px;              /* Ограничение ширины */
     width: 100%;
     padding: 0 20px;
 }
@@ -254,48 +258,48 @@
 
 .panel-content span {
     font-family: 'Press Start 2P', cursive;
-    color: tomato;
+    color: tomato;               /* Красная сумма */
     font-size: 18px;
 }
 
 .btn-checkout {
     font-family: 'Press Start 2P', cursive;
     font-size: 12px;
-    background-color: #fca311;
+    background-color: #fca311;   /* Оранжевая кнопка */
     color: #000;
     padding: 12px 24px;
     border-radius: 8px;
-    text-decoration: none;
+    text-decoration: none;       /* Убираем подчёркивание (это ссылка) */
     transition: all 0.3s ease;
     cursor: pointer;
     border: 2px solid #000;
 }
 
 .btn-checkout:hover {
-    background-color: tomato;
+    background-color: tomato;    /* Краснеет при наведении */
     color: #fff;
 }
 
 /* ===== АДАПТИВНОСТЬ ===== */
 @media (max-width: 800px) {
     .dishes-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr); /* На планшетах — 2 колонки */
     }
     .variants-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr;            /* Комбо в одну колонку */
     }
 }
 
 @media (max-width: 600px) {
     .dishes-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr;            /* На телефонах — 1 колонка */
     }
     .panel-content {
-        flex-direction: column;
+        flex-direction: column;                /* Сумма над кнопкой */
         gap: 10px;
     }
     .btn-checkout {
-        width: 100%;
+        width: 100%;                           /* Кнопка на всю ширину */
         text-align: center;
     }
 }
