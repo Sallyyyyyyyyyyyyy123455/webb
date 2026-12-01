@@ -1,53 +1,120 @@
 .order-page { max-width: 1100px; margin: 0 auto; padding: 20px; }
+/* Контейнер страницы: ограничение ширины 1100px, центрирование, отступы. */
+
 .order-container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+/* Основная сетка: две равные колонки (состав | форма), расстояние 30px. */
+
 .order-composition h2, .order-form-container h2 {
+/* Общий стиль для заголовков обеих колонок. */
     font-family: 'Press Start 2P'; color: #fca311; font-size: 16px;
+    /* Пиксельный шрифт, оранжевый цвет, размер 16px. */
     text-align: center; margin-bottom: 20px; text-shadow: 0 0 5px #fca311;
+    /* По центру, отступ снизу, лёгкое неоновое свечение. */
 }
+
 .items-list { display: flex; flex-direction: column; gap: 15px; }
+/* Список позиций заказа: колонка, расстояние между карточками 15px. */
+
 .order-card {
     display: flex; align-items: center; background-color: #fca311;
+    /* Карточка позиции: флекс-строка, вертикальное центрирование, оранжевый фон. */
     border-radius: 15px; padding: 15px; color: #000;
+    /* Скругление, внутренние отступы, чёрный текст. */
 }
+
 .order-card img { width: 80px; height: 80px; object-fit: cover; border-radius: 10px; border: 2px solid #000; }
+/* Картинка блюда: фиксированный размер 80×80, object-fit: cover — без искажений,
+   скругление, чёрная рамка. */
+
 .order-card .name { flex-grow: 1; margin: 0 15px; font-family: 'Dela Gothic One'; font-size: 16px; }
+/* Название блюда: занимает свободное место (отталкивает цену и кнопку вправо),
+   отступы по бокам, основной шрифт. */
+
 .order-card .price { font-family: 'Press Start 2P'; color: tomato; font-size: 14px; margin-right: 15px; }
+/* Цена: пиксельный шрифт, красный цвет, отступ справа до кнопки удаления. */
+
 .remove-btn {
     font-family: 'Press Start 2P'; background-color: tomato; color: #fff;
+    /* Кнопка удаления: пиксельный шрифт, красный фон, белый текст. */
     border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 10px;
+    /* Без рамки, отступы, скругление, курсор-рука, мелкий размер. */
 }
+
 .hidden { display: none !important; }
+/* Универсальный класс скрытия. !important — перебивает любые другие display. */
+
 .empty-order-msg { font-family: 'Dela Gothic One'; color: #fff; text-align: center; }
+/* Сообщение «заказ пуст»: шрифт, белый цвет, по центру. */
+
 .empty-order-msg a { color: #fca311; }
+/* Ссылка внутри сообщения — оранжевая (например, «вернуться к меню»). */
 
 .order-form-container form {
     background-color: #1e1e1e; padding: 30px; border-radius: 20px; border: 2px solid #444;
+    /* Сама форма — тёмная карточка: фон, отступы, скругление, серая рамка. */
 }
+
 .form-summary { background-color: #121212; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #444; }
+/* Блок «итог»: ещё темнее фона формы, отступы, скругление, отступ снизу, тонкая рамка. */
+
 .form-summary p { font-family: 'Dela Gothic One'; color: #fff; display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px;}
+/* Строка итога: шрифт, белый текст, флекс — текст слева, значение справа, отступ между строками. */
+
 .form-summary p span { font-family: 'Press Start 2P'; color: tomato; font-size: 12px;}
+/* Значение в строке итога: пиксельный шрифт, красный цвет. */
+
 .summary-total { margin-top: 15px; padding-top: 15px; border-top: 2px solid #444; display: flex; justify-content: space-between; align-items: center;}
+/* Итоговая строка: отделена линией сверху, флекс — заголовок слева, сумма справа, по центру вертикали. */
+
 .summary-total h4 { font-family: 'Press Start 2P'; color: #fca311; font-size: 14px; margin: 0;}
+/* «Итого»: пиксельный шрифт, оранжевый, без отступов. */
+
 .summary-total p { font-family: 'Press Start 2P'; color: tomato; font-size: 18px; margin: 0;}
+/* Сумма итого: крупнее остальных, красная. */
 
 .form-group { margin-bottom: 20px; }
+/* Группа поля формы: отступ между полями. */
+
 .form-group label { display: block; font-family: 'Dela Gothic One'; font-size: 14px; color: #fff; margin-bottom: 8px;}
+/* Метка поля: на своей строке, шрифт, белый цвет, отступ до инпута. */
+
 .form-group input, .form-group textarea {
     width: 100%; padding: 15px; background-color: #121212; border: 2px solid #444; border-radius: 10px; color: #fff; font-family: 'Dela Gothic One';
+    /* Поле ввода: на всю ширину, тёмный фон, серая рамка, скругление, белый текст, шрифт. */
 }
+
 .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #fca311; }
+/* При фокусе: убираем стандартную обводку, рамка становится оранжевой. */
+
 .checkbox-group { display: flex; align-items: center; gap: 10px; }
+/* Группа с чекбоксом: флекс-строка, по центру, отступ между чекбоксом и подписью. */
+
 .checkbox-group input { width: 20px; height: 20px; accent-color: #fca311; }
+/* Чекбокс: увеличенный размер, accent-color — оранжевый цвет галочки (современные браузеры). */
+
 .delivery-time { border: 2px solid #444; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+/* Блок выбора времени доставки (fieldset): рамка, отступы, скругление, отступ снизу. */
+
 .delivery-time legend { color: #fca311; font-family: 'Dela Gothic One'; padding: 0 10px;}
+/* Заголовок fieldset: оранжевый, шрифт, отступы по бокам (чтобы линия рамки не прилипала). */
+
 .delivery-time label { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: #fff; font-family: 'Dela Gothic One';}
+/* Подпись радио-кнопки: флекс — кружок и текст в строку, отступ между ними и между вариантами. */
+
 .delivery-time input[type="radio"] { width: 18px; height: 18px; accent-color: #fca311;}
+/* Радио-кнопка: увеличенный размер, оранжевый цвет выбора. */
+
 .btn-submit {
     width: 100%; font-family: 'Press Start 2P'; padding: 15px; border-radius: 10px; cursor: pointer;
+    /* Кнопка отправки: на всю ширину, пиксельный шрифт, отступы, скругление, курсор-рука. */
     background-color: #fca311; color: #000; border: none; transition: 0.3s; font-size: 12px;
+    /* Оранжевый фон, чёрный текст, без рамки, плавная анимация, размер шрифта. */
 }
+
 .btn-submit:hover { background-color: tomato; color: #fff; }
+/* При наведении: красный фон, белый текст. */
 
 @media (max-width: 800px) {
     .order-container { grid-template-columns: 1fr; }
+    /* На экранах ≤800px: одна колонка — состав над формой. */
 }
